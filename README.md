@@ -22,3 +22,18 @@ This project is a Java Selenium + TestNG scaffold for the TestMu AI QA task.
 ## Notes
 - The implementation uses Java only and does not depend on JavaScript/TypeScript execution.
 - The LLM integration is wired into the test flow via FailureExplainer.
+
+## GitHub repository setup
+1. Initialize a local Git repository if needed:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   ```
+2. Create a new repository on GitHub.
+3. Connect the remote and push your branch:
+   ```bash
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git branch -M main
+   git push -u origin main
+   ```
