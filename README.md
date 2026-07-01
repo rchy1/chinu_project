@@ -1,37 +1,24 @@
-# testmu-sdet1-yourname
+# testmu-sdet1
 
-A Playwright-based test scaffold for TestMu AI covering Login, Dashboard, and API validation.
+This project is a Java Selenium + TestNG scaffold for the TestMu AI QA task.
 
 ## What is included
+- Java + Maven project structure under src/main/java and src/test/java
+- Selenium browser tests for Login and Dashboard
+- A simple HTTP-based API smoke test
+- A real OpenAI-backed failure explainer in Java
 
-- `src/app.ts`: Minimal Express app with login, dashboard, and REST API endpoints.
-- `tests/`: Playwright tests for UI and API coverage.
-- `src/llm.ts`: OpenAI integration to explain failures when tests fail.
-- `prompts.md`: raw prompt history used for generating test cases.
-- `ai-usage-log.md`: audit log of AI tools used during development.
-
-## Setup
-
-1. Install dependencies:
+## How to run
+1. Start the mock TestMu server from the project source if needed.
+2. Export your OpenAI API key:
    ```bash
-   npm install
+   export OPENAI_API_KEY=your_key_here
    ```
-2. Start the demo server:
+3. Run the suite:
    ```bash
-   npm run build
-   npm start
-   ```
-3. Run tests:
-   ```bash
-   npm test
+   mvn test
    ```
 
-## LLM integration
-
-When a Playwright test fails, the `afterEach` hook in `tests/base.spec.ts` sends the captured failure context to OpenAI and logs a plain-English explanation.
-
-## Next with more time
-
-- Add real browser-based page interactions for dashboard widgets and filters.
-- Persist test session state and mock external API failure scenarios.
-- Add a Flaky Test Reporter mode and a CI-friendly JSON report.
+## Notes
+- The implementation uses Java only and does not depend on JavaScript/TypeScript execution.
+- The LLM integration is wired into the test flow via FailureExplainer.
